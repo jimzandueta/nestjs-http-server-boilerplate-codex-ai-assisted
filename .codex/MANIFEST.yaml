@@ -1,0 +1,131 @@
+version: "1.0"
+
+always_read:
+  - .codex/RULES.md
+  - .codex/instructions/global.md
+  - .codex/overrides/project-baseline.md
+  - .codex/memory/project-facts.md
+  - .codex/memory/decisions.md
+  - .codex/memory/learned-patterns.md
+
+always_check_anti_patterns:
+  - .codex/anti-patterns/general.md
+
+task_routes:
+  new-feature:
+    read:
+      - .codex/instructions/global.md
+      - .codex/instructions/code-quality.md
+      - .codex/overrides/project-baseline.md
+      - .codex/patterns/repo-structure.md
+      - .codex/patterns/naming.md
+      - .codex/patterns/error-handling.md
+      - .codex/checklists/pre-commit.md
+    skills:
+      - .codex/skills/new-feature/SKILL.md
+
+  bug-fix:
+    read:
+      - .codex/instructions/global.md
+      - .codex/instructions/code-quality.md
+      - .codex/overrides/project-baseline.md
+      - .codex/patterns/error-handling.md
+      - .codex/checklists/pre-commit.md
+    skills:
+      - .codex/skills/bug-fix/SKILL.md
+
+  code-review:
+    read:
+      - .codex/instructions/global.md
+      - .codex/instructions/code-quality.md
+      - .codex/overrides/project-baseline.md
+      - .codex/anti-patterns/general.md
+      - .codex/patterns/naming.md
+      - .codex/patterns/error-handling.md
+      - .codex/patterns/testing.md
+      - .codex/checklists/pre-review.md
+    skills:
+      - .codex/skills/code-review/SKILL.md
+
+  refactor:
+    read:
+      - .codex/instructions/global.md
+      - .codex/instructions/code-quality.md
+      - .codex/overrides/project-baseline.md
+      - .codex/patterns/naming.md
+      - .codex/patterns/dependency-management.md
+      - .codex/checklists/pre-commit.md
+    skills:
+      - .codex/skills/refactor/SKILL.md
+
+  debug:
+    read:
+      - .codex/instructions/global.md
+      - .codex/overrides/project-baseline.md
+      - .codex/patterns/error-handling.md
+      - .codex/patterns/configuration.md
+      - .codex/memory/learned-patterns.md
+
+  new-service:
+    read:
+      - .codex/instructions/global.md
+      - .codex/instructions/code-quality.md
+      - .codex/overrides/project-baseline.md
+      - .codex/patterns/repo-structure.md
+      - .codex/patterns/naming.md
+      - .codex/patterns/configuration.md
+      - .codex/patterns/dependency-management.md
+      - .codex/checklists/new-service.md
+    skills:
+      - .codex/skills/new-feature/SKILL.md
+
+  incident-response:
+    read:
+      - .codex/instructions/global.md
+      - .codex/overrides/project-baseline.md
+      - .codex/patterns/error-handling.md
+      - .codex/patterns/configuration.md
+      - .codex/checklists/incident-response.md
+
+file_pattern_routes:
+  "**/*.test.*":
+    read:
+      - .codex/patterns/testing.md
+      - .codex/instructions/code-quality.md
+
+  "**/*.spec.*":
+    read:
+      - .codex/patterns/testing.md
+      - .codex/instructions/code-quality.md
+
+  "**/*.config.*":
+    read:
+      - .codex/patterns/configuration.md
+
+  "**/config/**":
+    read:
+      - .codex/patterns/configuration.md
+
+  "**/.env*":
+    read:
+      - .codex/patterns/configuration.md
+
+  "**/package.json":
+    read:
+      - .codex/patterns/dependency-management.md
+
+  "**/requirements*.txt":
+    read:
+      - .codex/patterns/dependency-management.md
+
+  "**/go.mod":
+    read:
+      - .codex/patterns/dependency-management.md
+
+  "**/Cargo.toml":
+    read:
+      - .codex/patterns/dependency-management.md
+
+  "**/Gemfile":
+    read:
+      - .codex/patterns/dependency-management.md
